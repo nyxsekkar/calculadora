@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(145deg, #eef1f6, #ffffff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .calc-container {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 35px;
+      width: 320px;
+      text-align: center;
+      box-shadow: 8px 8px 18px rgba(0,0,0,0.1), -6px -6px 12px rgba(255,255,255,0.8);
+      transition: all 0.3s ease;
+    }
+
+    .calc-container:hover {
+      transform: scale(1.02);
+    }
+
+    h2 {
+      color: #2b3d63;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    input {
+      width: 80%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 2px solid #d9d9d9;
+      border-radius: 10px;
+      font-size: 16px;
+      text-align: center;
+      transition: 0.2s;
+    }
+
+    input:focus {
+      border-color: #2b3d63;
+      outline: none;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      margin: 20px 0;
+    }
+
+    button {
+      width: 60px;
+      height: 60px;
+      border: none;
+      border-radius: 15px;
+      font-size: 22px;
+      font-weight: bold;
+      cursor: pointer;
+      color: white;
+      transition: all 0.2s ease;
+    }
+
+    button:nth-child(1) { background: #007bff; } /* Azul */
+    button:nth-child(2) { background: #e63946; } /* Vermelho */
+    button:nth-child(3) { background: #f6aa1c; } /* Amarelo */
+    button:nth-child(4) { background: #2a9d8f; } /* Verde */
+
+    button:hover {
+      filter: brightness(1.1);
+      transform: scale(1.08);
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    .resultado {
+      margin-top: 20px;
+      font-size: 22px;
+      color: #2b3d63;
+      font-weight: bold;
+    }
+
+    @media (max-width: 400px) {
+      .calc-container {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="calc-container">
+    <h2>Calculadora Básica</h2>
+
+    <input type="number" id="num1" placeholder="Primeiro número">
+    <input type="number" id="num2" placeholder="Segundo número">
+
+    <div class="buttons">
+      <button onclick="calcular('+')">+</button>
+      <button onclick="calcular('-')">−</button>
+      <button onclick="calcular('*')">×</button>
+      <button onclick="calcular('/')">÷</button>
+    </div>
+
+    <div class="resultado" id="resultado">Resultado: —</div>
+  </div>
+
+  <script>
+    function calcular(operacao) {
+      const n1 = parseFloat(document.getElementById("num1").value);
+      const n2 = parseFloat(document.getElementById("num2").value);
+      let resultado;
+
+      if (isNaN(n1) || isNaN(n2)) {
+        document.getElementById("resultado").innerText = "Digite dois números válidos!";
+        return;
+      }
+
+      switch (operacao) {
+        case '+': resultado = n1 + n2; break;
+        case '-': resultado = n1 - n2; break;
+        case '*': resultado = n1 * n2; break;
+        case '/':
+          resultado = n2 !== 0 ? (n1 / n2).toFixed(2) : "Erro (divisão por zero)";
+          break;
+        default: resultado = "Operação inválida";
+      }
+
+      document.getElementById("resultado").innerText = "Resultado: " + resultado;
+    }
+  </script>
+</body>
+</html>
